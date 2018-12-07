@@ -14,7 +14,7 @@ The link is pretty simple, `https://ffxivteamcraft.com/import/<base64(importStri
 
 First things first, the example above uses this import string: `20545,null,3;17962,32308,1;20247,null,1`
 
-The format being:
+The format being (separated by a `,`):
 
 * item id
 * recipe id, or `"null"`
