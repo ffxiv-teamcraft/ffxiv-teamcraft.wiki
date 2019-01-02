@@ -1,7 +1,5 @@
 # How to connect with FFXIV Teamcraft
 
-### *This is only on beta for now, use `beta.ffxivteamcraft.com` for your links until it's deployed to production*
-
 In order to make easy integrations with external websites, FFXIV Teamcraft has an "endpoint" in order to create lists or add item(s) to any list.
 
 This is a page that you can simply redirect your users to, example:
@@ -28,6 +26,16 @@ The string used as example above imports the items:
 *  #20545, without specifying a recipe, and it imports 3 of it.
 *  #17962, with recipe id 32308, and it imports one.
 *  #20247, without specifying a recipe, and it imports one.
+
+### The callback feature
+
+In case you want to know what has been created or updated from your link, you can provide a callback url to the link, example:
+
+`https://ffxivteamcraft.com/import/MjA1NDUsbnVsbCwzOzE3OTYyLDMyMzA4LDE7MjAyNDcsbnVsbCwx?callback=https://example.com/list-created`
+
+Teamcraft will send the created list link using a `POST` request once the list has been created or the item has been added to an existing list.
+
+The payload sent by the request is: `{ url: string }`. Example: `{ url: https://ffxivteamcraft.com/list/superrandomid }`
 
 ### Some rules you might want to know:
 * The recipe id isn't mandatory, if you don't give it, the UI will ask the user to pick one or will pick the only one if there's only one recipe available. 
